@@ -16,8 +16,6 @@ from prototype import STANDARD_CARRIERS, board_layout
 from firmware_delivery import esp_target
 
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "assets/pico-button/experiment.json"
-EXAMPLE_SHA256 = "96a33a89023bc16bf09d0679ad5ad257afe05412cb207d6add6706e6f31464db"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".avif", ".tif", ".tiff", ".bmp", ".pdf"}
 MATERIAL_RECEIPTS = ("user-selected", "owner-confirmed")
 STANDARD_ACCESSORIES = {"bench-psu", "dupont", "usb-cable"}
@@ -350,14 +348,6 @@ def selection_receipt(review, fingerprint, selected, part_ids):
 
 def check_project_materials(data, manifest):
     """Read the private evidence locally. Only the review fingerprint goes into the HTML."""
-    if manifest == EXAMPLE:
-        stamp = hashlib.sha256()
-        for name in ("experiment.json", "models.js", "main.py"):
-            stamp.update(EXAMPLE.with_name(name).read_bytes().replace(b"\r\n", b"\n"))
-            stamp.update(b"\0")
-        if stamp.hexdigest() != EXAMPLE_SHA256:
-            raise ValueError("随包示范已改动。请将实物项目放入单独的目录，先核对自己的零件。")
-        return {"kind": "bundled-example"}, set()
     scope = data.get("hardwareScope", "owned")
     if scope == "catalog":
         if data["view"] != "model" or any(data.get(k) for k in ("breadboards", "wires", "run", "checks", "files", "flash", "hardwareReview")):

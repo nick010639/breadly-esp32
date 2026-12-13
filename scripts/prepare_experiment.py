@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path, PureWindowsPath
 
-from hardware_review import EXAMPLE, MATERIAL_RECEIPTS, check_project_materials, model_match
+from hardware_review import MATERIAL_RECEIPTS, check_project_materials, model_match
 from i2c_wiring import check_source_constants
 from build_inputs import verify_snapshot
 from firmware_delivery import check_firmware, esp_target
@@ -249,18 +249,7 @@ def check_review_receipt(project, manifest=None):
     receipt = project.get("hardwareVerification")
     require(isinstance(receipt, dict), "缺少本次实物清单的核对记录")
     kind = receipt.get("kind")
-    if kind == "bundled-example":
-        reference, _ = prepare(EXAMPLE)
-        # Git checkouts may have CRLF while the downloadable example has LF.
-        delivered = {entry["path"]: entry for entry in project.get("files", [])}
-        for entry in reference["files"]:
-            source = entry["text"]
-            known = {hashlib.sha256(src.encode("utf-8")).hexdigest() for src in (source, source.replace("\n", "\r\n"))}
-            stored = delivered.get(entry["path"], {}).get("sha256")
-            if stored in known:
-                entry["sha256"] = stored
-        require(project == reference, "随包案例的核验状态不能用于其他实验")
-    elif kind == "catalog":
+    if kind == "catalog":
         require(view_for(project) == "model" and project.get("hardwareScope") == "catalog"
                 and not any(project.get(k) for k in ("breadboards", "wires", "files", "run", "checks", "flash")),
                 "公开型号展示不能用作实物实验核验")

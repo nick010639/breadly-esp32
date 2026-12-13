@@ -11,7 +11,7 @@ from page_shell import requires_firmware
 from prototype import check_prototype
 from model_evidence import check_model_evidence
 from mounting import FIT_MM, field_holes, footprint, rotate_xz
-from hardware_review import EXAMPLE, MATERIAL_RECEIPTS, local_file
+from hardware_review import MATERIAL_RECEIPTS, local_file
 from build_workbench import inline_script
 from i2c_wiring import check_source_constants
 from prepare_experiment import check_review_receipt
@@ -559,10 +559,9 @@ def main():
             page = context.new_page()
             errors, external = [], []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            bundled_preview = page_path == EXAMPLE.with_name("preview.html")
             page.on("request", lambda request: external.append(request.url)
                     if request.url.startswith(("http://", "https://")) or (
-                        request.url.startswith("file:") and request.url != page_path.as_uri() and not bundled_preview) else None)
+                        request.url.startswith("file:") and request.url != page_path.as_uri()) else None)
             page.goto(page_path.as_uri(), wait_until="load")
             frame(page)
             if args.wiring_preview:

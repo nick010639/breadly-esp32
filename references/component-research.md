@@ -13,7 +13,7 @@
 
 为每个独立实物在 parts 添加 modelEvidence。sizeMm 是实物主体 X、Z、高度或板厚（毫米）；连接器突出部、插脚与安装孔按同一版本图纸建模。旧项目重新生成时补齐来源。scope 采用 geometry、pinout、power 中实际涵盖的内容。每个来源提供可打开的原始 http(s) URL，或用 record 命名项目已有的测量记录、图纸、照片。实物照片和私人文件不会随记录自动打包。verifiedPins 只列这个实验已核实的端口。
 
-可直接参照 [Pico 与两脚按钮的完整记录](../assets/pico-button/experiment.json)。有标注的尺寸图用 documented，有对应实测记录用 measured。商品标注长宽齐全但厚度粗估时可用 approximate，在 unknowns 写明近似的是板厚。用清楚的正面图、排针或带方向的引脚图定位所用端子，按物理脚位留出占孔。对会影响精确配合的尺寸，先查本次同款资料。
+有标注的尺寸图用 documented，有对应实测记录用 measured。商品标注长宽齐全但厚度粗估时可用 approximate，在 unknowns 写明近似的是板厚。用清楚的正面图、排针或带方向的引脚图定位所用端子，按物理脚位留出占孔。对会影响精确配合的尺寸，先查本次同款资料。
 
 ## 本期照片与最终模型
 

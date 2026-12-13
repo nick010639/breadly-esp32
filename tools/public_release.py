@@ -13,12 +13,11 @@ PUBLIC = (
     "scripts/circuit.py", "scripts/doctor.py", "scripts/pin_plan.py", "assets/parts.json",
     "scripts/build_workbench.py", "scripts/build_inputs.py", "scripts/check_workbench.py", "scripts/firmware_delivery.py", "scripts/platformio_build.py", "scripts/review_models.py",
     "scripts/page_shell.py", "scripts/model_evidence.py", "scripts/prepare_experiment.py", "scripts/prototype.py", "scripts/mounting.py", "scripts/hardware_review.py", "scripts/i2c_wiring.py",
-    "assets/pico-button/experiment.json", "assets/pico-button/main.py", "assets/pico-button/models.js",
     "assets/physical-bench/breadboard.js", "assets/physical-bench/model-tools.js", "assets/physical-bench/review-view.js",
     "assets/physical-bench/flash-panel.html", "assets/physical-bench/flash-ui.js", "assets/physical-bench/esp-loader.min.js",
     "assets/physical-bench/shell.css", "assets/physical-bench/model-page.html", "assets/physical-bench/model-view.js",
     "assets/physical-bench/wire-focus.js", "assets/physical-bench/page.html", "assets/physical-bench/reader.js",
-    "assets/pico-button/preview.html", "assets/physical-bench/stage.js",
+    "assets/physical-bench/stage.js",
     "assets/physical-bench/three-kit.min.js", "assets/physical-bench/three-lighting.js",
 )
 

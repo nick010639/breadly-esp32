@@ -1,6 +1,6 @@
 # 为新实验整理数据
 
-从[ESP32 选件与接线示例](electrical.md)开始，准备本次已确认的零件、供电、端子、引脚常量、操作步骤和每条自检的 ifFailed。以下旧版 Pico 资料仅保留为模板回归。
+从[ESP32 选件与接线示例](electrical.md)开始，准备本次已确认的零件、供电、端子、引脚常量、操作步骤和每条自检的 ifFailed。
 
 ## 从 PlatformIO 工程直接生成烧录页
 
@@ -32,7 +32,7 @@ python -B scripts/build_workbench.py PROJECT/experiment.json PROJECT/models.js -
 
 先按[实物选定记录](hardware-intake.md)确认方案中的关键件都由用户实际选用，再登记接线用到的端子并生成。已有工程继续使用匹配的记录。
 
-把 `assets/pico-button/` 作为一个已填好的数据格式示例。为新项目单独建立目录，用实际部件、接线、代码、运行方式和验收动作替换示例。脚本使用 Python 3.8 或以上版本的标准库。
+为新项目单独建立目录，按本次已核对的实物填写部件、接线、代码、运行方式和验收动作。脚本使用 Python 3.8 或以上版本的标准库。
 
 | 字段 | 内容与约定 |
 | --- | --- |
@@ -68,7 +68,7 @@ python -B scripts/build_workbench.py PROJECT/experiment.json PROJECT/models.js -
 }
 ```
 
-以上片段只展示供电字段。插接件在 modelEvidence.pinRowsMm 列每组物理引脚的 [首针X,首针Z,每脚ΔX,每脚ΔZ,脚数]（毫米）。不规则脚可逐脚写为一行。首行的首针对准 mount.at。实际项目结构见 [experiment.json](../assets/pico-button/experiment.json)。型号已核实的管脚才放入 powerPins。有正电源输入的器件在 modelEvidence.supplyInputs 列出该管脚允许的本平台电压，例如 Pico 的 VSYS 可填 ["3.3V","5V"]；相应数据手册来源 scope 包含 power。例如 VIN 或 VCC 只表示引脚名称，输入电压必须查对应板型。按键等无源件需要接地的一端也按同样方式声明。板载元件用 onboard 写实际宿主板 ID，供电和机械装配随主板。程序信号仍写在 wires。供电线按终点生成稳定 ID，例如 supply/pico/VSYS。教学跳转可引用这个 ID。
+以上片段只展示供电字段。插接件在 modelEvidence.pinRowsMm 列每组物理引脚的 [首针X,首针Z,每脚ΔX,每脚ΔZ,脚数]（毫米）。不规则脚可逐脚写为一行。首行的首针对准 mount.at。型号已核实的管脚才放入 powerPins。有正电源输入的器件在 modelEvidence.supplyInputs 列出该管脚允许的本平台电压；相应数据手册来源 scope 包含 power。例如 VIN 或 VCC 只表示引脚名称，输入电压必须查对应板型。按键等无源件需要接地的一端也按同样方式声明。板载元件用 onboard 写实际宿主板 ID，供电和机械装配随主板。程序信号仍写在 wires。供电线按终点生成稳定 ID，例如 supply/display/VCC。教学跳转可引用这个 ID。
 
 - 新实验省略 breadboards 或填 `"auto"`。生成器按器件占地、整组插脚和跳线余量试小板、大板及拼板，将首孔写入 part.mount。手工指定板时也要分配有效插位。STD400 是 400 孔、85 × 55 mm、30 列，每条电源轨有 25 孔。STD830 是 830 孔、165 × 56 mm、63 列，每条轨有 50 孔。两种板的五孔组均匀排列，红、蓝丝印各自贯穿全长。导电分组独立记录。标准长板默认在同一半段取电，若确需跨越已知断点则画出跳线。
 - 手排横向拼板只需依次列出各板。若拆去两块标准板相向的电源轨并排拼装，在前一块指定 `"removeRailSide":"J"`，后一块指定 `"removeRailSide":"A"`。生成器将相邻塑料板边合拢，信号区保留中央槽和 2.54 mm 孔距，两块板的电源轨分别布线。孔号、针脚吸附、跳线和承托范围共用装配坐标。外形来自本次规格图，厚度和拆轨后的塑料边缘作展示近似。BB400、BB830 仍供明确指定该品牌的工程使用。
@@ -90,10 +90,6 @@ python -B -X utf8 scripts/prepare_experiment.py 项目/experiment.json
 将参数换为本次项目的实验数据。需要为页面准备数据时，加 `--output 项目目录/workbench-data.json`。输出含规范化换行的源码、每个文件原始字节的 SHA-256、讲解点当前的行号，以及原始元件与连线数据。组装单文件 HTML 时将它嵌入 JSON 数据块，读源码进行语法高亮，再渲染元件、端点和跳转。
 
 工具检查两端、信号角色、已声明的逻辑电平、电流合计、相关文件和教学锚点。资料真伪、物理接线、实际电压和运行结果仍要分别核实。驱动内部、复杂宏和非标准总线按[电气检查](electrical.md)另行复核。
-
-## 示例的硬件依据
-
-示例采用原版非无线 Raspberry Pi Pico 的板载 LED，按钮一端接 GP15，一端接负轨，Pico 的 GND 也接该轨。独立运行由外置电源经 5 V 轨接 VSYS。下载脚本时先拔掉外部正极跳线，再接 USB；独立运行前拔下 USB，再恢复外部供电。GP15 启用内部上拉，按下读到低电平。装有对应 MicroPython 时，将脚本保存到设备为 `main.py`；首次安装解释器使用该板型的 UF2。选用不同板型时重新核对引脚和加载方式。[Pico 板卡与引脚](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html) · [Pico 的 MicroPython 运行方式](https://www.raspberrypi.com/documentation/microcontrollers/micropython.html) · [MicroPython Pin 接口](https://docs.micropython.org/en/latest/library/machine.Pin.html)
 
 ## 页面字段
 

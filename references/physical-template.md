@@ -2,10 +2,10 @@
 
 同包带有可离线出页的渲染器、可选面包板规格、板外电源示意、透视相机及端点拾取。HTML 内嵌运行库、实验数据和源码，可直接双击。下列路径以技能目录为起点。
 
-新实验先读[ESP32 选件、供电和引脚](electrical.md)。以下[旧版 Pico 示例](../assets/pico-button/models.js)仅供渲染器回归。用户实验须先确定其实际采用的那款零件，再按对应图片和引脚资料制作。把输出路径改到当前实验项目里。
+新实验先读[ESP32 选件、供电和引脚](electrical.md)。用户实验须先确定其实际采用的那款零件，再按对应图片和引脚资料制作。把输出路径改到当前实验项目里。
 
 ```sh
-python scripts/build_workbench.py assets/pico-button/experiment.json assets/pico-button/models.js --output YOUR_PROJECT/pico.html
+python -B -X utf8 scripts/doctor.py --run build_workbench.py YOUR_PROJECT/experiment.json YOUR_PROJECT/models.js --require-firmware --output YOUR_PROJECT/esp32.html
 ```
 
 换零件时，把实验自己的接线、真实源码、教学锚点和验收动作填进 [experiment.json](experiment-data.md)，为这次装配提供一个本地可信的 models.js。生成器会把两者装进同一页。本次照片核准的单件和用户明确沿用的功能可继续使用，将默认首屏替换为符合本规范的三维画布。保留原项目已支持的功能。
@@ -43,12 +43,12 @@ models.js 定义函数 `makeAssembly(kit, experiment)`。尺寸单位统一用�
 在装有 Playwright、Pillow 和 Chromium 的开发机执行。可用 `--browser` 指定已有的 Chrome 可执行文件。使用成品的读者只需要支持 WebGL 2 的浏览器。
 
 ```sh
-python scripts/check_workbench.py YOUR_PROJECT/pico.html --capture YOUR_PROJECT/checks --hardware-manifest assets/pico-button/experiment.json
+python -B -X utf8 scripts/doctor.py --run check_workbench.py YOUR_PROJECT/esp32.html --capture YOUR_PROJECT/checks --require-firmware --hardware-manifest YOUR_PROJECT/BUILD_MANIFEST.json
 ```
 
 加 --view model、--view experiment 或 --view hardware 可断言页面类型。每个带「互动接线」的成品都须通过右键拖动测试，定制页面也适用。检查器从画布中部按住右键向右下拖动，核对整幅画面发生平移、观察方向和距离保持稳定。工具断网打开成品，检查署名、短标题、导航、首屏主画布、WebGL 上下文、拖动空白区域后的像素变化和窄屏宽度，输出初始、绕转及手机截图。随后实际看图核对针位和遮挡，点线看两端，移动零件，核实吸附、连线跟随、复位、全屏及已有教学功能。测到图像变化仅说明画面响应拖动，透视关系、建模精度与电气接法仍须独立检查。
 
-Pico 示例按官方机械图和引脚图建立主板，按两脚按钮的 6 × 6 × 7 mm 主体与 5.08 mm 脚距放置按键。实物型号与资料随实验记录。[机械尺寸](https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008308-DS-1-pico-product-brief.pdf) · [引脚图](https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008309-DS-1-Pico-R3-A4-Pinout.pdf)
+将 BUILD_MANIFEST.json 替换为本次构建成功后输出的固件清单文件名。
 
 随包 three-kit.min.js 使用 Three.js r169、OrbitControls 和 RoundedBoxGeometry，MIT 许可随运行库内嵌。原项目已有同等渲染器时可以直接复用。
 
@@ -65,4 +65,4 @@ python scripts/build_workbench.py shopping.json --output shopping.html
 python scripts/check_workbench.py shopping.html --view hardware --hardware-manifest shopping.json --capture checks
 ```
 
-完整实验的源码、配线、3D 和固件都须内嵌在交付的单文件。随包轻量示范使用相邻脚本以满足发布大小要求，向学员单独发送时先用生成命令生成独立 HTML。
+完整实验的源码、配线、3D 和固件都须内嵌在交付的单文件。

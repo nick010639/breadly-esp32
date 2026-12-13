@@ -16,7 +16,7 @@ from firmware_delivery import check_firmware
 from build_inputs import file_hash, verify_snapshot
 from page_shell import requires_firmware, STYLE, navigation_for, render_header, render_hardware_table
 from platformio_build import build_release, build_native_release
-from hardware_review import EXAMPLE, MATERIAL_RECEIPTS, local_file
+from hardware_review import MATERIAL_RECEIPTS, local_file
 from prepare_experiment import check_review_receipt, index_records, prepare, view_for
 from prototype import check_prototype
 
@@ -78,9 +78,6 @@ def render_workbench(project, models=None, additions=None, *, local_to=None, wir
         if match.get("model") != signature or not match.get("visual"):
             raise ValueError("先对照本次照片核对各零件渲染，保存 model-review.json 后生成页面")
     model_only = view == "model"
-    if project["hardwareVerification"]["kind"] == "bundled-example":
-        if models.read_text(encoding="utf-8-sig") != EXAMPLE.with_name("models.js").read_text(encoding="utf-8-sig"):
-            raise ValueError("替换示范零件后须在自己的工程核对实物。")
     if not model_only:
         check_prototype(project)
     template = (ASSETS / ("model-page.html" if model_only else "page.html")).read_text(encoding="utf-8")
