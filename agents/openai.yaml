@@ -1,0 +1,3 @@
+interface:
+  display_name: "ESP32 Build"
+  short_description: "带零基础用户选件，逐步搭建、烧录和自检 ESP32 面包板原型"

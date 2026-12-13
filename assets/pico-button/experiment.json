@@ -1,0 +1,224 @@
+{
+  "title": "按钮切换板载灯",
+  "goal": "短按一次切换灯的亮灭，按住时保持。",
+  "parts": [
+    {
+      "id": "pico",
+      "name": "Raspberry Pi Pico（原版非无线 RP2040）",
+      "pins": [
+        "GP15",
+        "GND",
+        "VSYS"
+      ],
+      "notes": "独立运行时由 5 V 轨接 VSYS。连接 USB 传脚本前先断开外置电源的正极跳线。",
+      "modelEvidence": {
+        "variant": "Raspberry Pi Pico，原版非无线 RP2040",
+        "geometry": "documented",
+        "verifiedPins": [
+          "GP15",
+          "GND",
+          "VSYS"
+        ],
+        "sources": [
+          {
+            "title": "Raspberry Pi Pico 官方机械尺寸",
+            "url": "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008308-DS-1-pico-product-brief.pdf",
+            "scope": [
+              "geometry"
+            ]
+          },
+          {
+            "title": "Pico R3 官方引脚图",
+            "url": "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008309-DS-1-Pico-R3-A4-Pinout.pdf",
+            "scope": [
+              "pinout"
+            ]
+          },
+          {
+            "title": "Raspberry Pi Pico 数据手册 §4.5 供电",
+            "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+            "scope": [
+              "power",
+              "pinout"
+            ]
+          }
+        ],
+        "unknowns": [
+          "连接器和芯片外壳的细节为示意"
+        ],
+        "sizeMm": [
+          51,
+          21,
+          1
+        ],
+        "pinRowsMm": [
+          [
+            -24.13,
+            -8.89,
+            2.54,
+            0,
+            20
+          ],
+          [
+            -24.13,
+            8.89,
+            2.54,
+            0,
+            20
+          ]
+        ],
+        "supplyInputs": {
+          "VSYS": [
+            "5V",
+            "3.3V"
+          ]
+        }
+      },
+      "short": "Pico",
+      "powerPins": {
+        "VSYS": "5V",
+        "GND": "GND"
+      },
+      "groundRail": "J-"
+    },
+    {
+      "id": "key",
+      "name": "两脚常开按钮",
+      "pins": [
+        "触点 A",
+        "触点 B"
+      ],
+      "notes": "标签 A、B 为图中标记，用于区分同一开关的两个触点。",
+      "short": "按钮",
+      "powerPins": {
+        "触点 B": "GND"
+      },
+      "modelEvidence": {
+        "variant": "SciencePurchase 两脚常开按钮 · 6 × 6 × 7 mm / 0.2 英寸脚距",
+        "geometry": "documented",
+        "sizeMm": [
+          6,
+          6,
+          7
+        ],
+        "verifiedPins": [
+          "触点 A",
+          "触点 B"
+        ],
+        "sources": [
+          {
+            "title": "SciencePurchase 两脚按钮规格与安装脚距",
+            "url": "https://shop.app/products/8621954400493/momentary-tactile-push-button-switch-2-pin-through-hole-mount-for-pcb-or",
+            "scope": [
+              "geometry",
+              "pinout"
+            ]
+          }
+        ],
+        "pinRowsMm": [
+          [
+            -2.54,
+            0,
+            5.08,
+            0,
+            2
+          ]
+        ]
+      },
+      "groundRail": "J-"
+    },
+    {
+      "id": "led",
+      "name": "板载指示灯",
+      "pins": [],
+      "notes": "板上已接 GP25，程序直接控制。",
+      "onboard": "pico"
+    }
+  ],
+  "wires": [
+    {
+      "id": "key-signal",
+      "name": "按钮信号",
+      "from": [
+        "pico",
+        "GP15"
+      ],
+      "to": [
+        "key",
+        "触点 A"
+      ],
+      "status": "confirmed",
+      "kind": "signal"
+    }
+  ],
+  "files": [
+    {
+      "path": "main.py",
+      "role": "读按键，确认一次稳定按下后切换板载灯。",
+      "stops": [
+        {
+          "find": "button = Pin(15,",
+          "note": "给输入开启内部上拉。按下按钮把 GP15 接到地，读数变为 0。",
+          "wire": "key-signal",
+          "label": "读取按键"
+        },
+        {
+          "find": "ticks_diff(now, changed_at) >= 30",
+          "note": "输入稳定约 30 毫秒才承认状态改变，过滤短暂的触点抖动。",
+          "label": "确认按下"
+        },
+        {
+          "find": "led.value(led_command)",
+          "note": "把新指令送到板载指示灯。日志记录下发指令，实际亮灭用眼睛观察。",
+          "label": "切换板载灯"
+        }
+      ],
+      "label": "主程序",
+      "guideTitle": "按一次，灯怎样切换？"
+    }
+  ],
+  "run": {
+    "method": "MicroPython 设备脚本",
+    "steps": [
+      "先拔掉外置电源正极跳线，再接 USB 传程序。",
+      "若板上尚未安装 MicroPython，按原版 Pico 的官方说明使用 BOOTSEL 加载对应 UF2。已安装的板子直接进入下一步。",
+      "在 Thonny 中选择 Raspberry Pi Pico 的 MicroPython 解释器，把此例的 main.py 保存到 Pico 上并复位。",
+      "拔下 USB，再接回外置电源的 5 V 跳线，给 VSYS 和公共地供电后测试按钮。"
+    ],
+    "kind": "script"
+  },
+  "checks": [
+    {
+      "action": "按钮松开时上电",
+      "expect": "板载灯开始为灭。"
+    },
+    {
+      "action": "短按，随后保持按住",
+      "expect": "灯亮一次，持续按住时保持。"
+    },
+    {
+      "action": "松开再按",
+      "expect": "灯熄灭，日志回报 led_command=0。"
+    }
+  ],
+  "hardwareList": [
+    [
+      "主控 ×1",
+      "原版 Raspberry Pi Pico · 已焊排针"
+    ],
+    [
+      "按键 ×1",
+      "SciencePurchase 两脚常开 · 6 × 6 × 7 mm · 脚距 5.08 mm"
+    ],
+    [
+      "数据线 ×1",
+      "可传数据的 Micro-USB 线"
+    ]
+  ],
+  "breadboards": [
+    {
+      "id": "BB1",
+      "profile": "STD400"
+    }
+  ]
+}

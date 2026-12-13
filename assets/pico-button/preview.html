@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按钮切换板载灯 · Made by Z</title>
+<style>
+:root{color-scheme:light;--desk:#efeee7;--panel:#f7f6ef;--ink:#25241f;--line:#cfcfc4;--muted:#65665d;font:100%/1.55 var(--bench-sans);color:var(--ink);background:var(--desk)}
+*{box-sizing:border-box}body{margin:0;font-size:var(--bench-text)}button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0}button:focus-visible,a:focus-visible{outline:2px solid #7b712e;outline-offset:2px}[hidden]{display:none!important}
+#workspace{height:calc(100vh - var(--bench-bar-size));height:calc(100dvh - var(--bench-bar-size));display:grid;grid-template-columns:minmax(0,1fr) clamp(296px,24vw,370px);background:var(--desk)}
+#viewport{position:relative;overflow:hidden;min-width:0;min-height:0}#bench-canvas{display:block;width:100%;height:100%;touch-action:none}
+.tools{position:absolute;right:12px;top:10px;display:flex;gap:6px}.tools button,.small{border:1px solid var(--line);border-radius:4px;min-height:38px;padding:5px 9px;background:var(--panel);font-size:var(--bench-control)}
+.terminal-label{position:absolute;pointer-events:none;width:max-content;max-width:calc(100% - 10px);overflow-wrap:anywhere;background:#fffff1ef;border-bottom:1px solid #635d4c;padding:1px 5px;font:var(--bench-label)/1.4 Consolas,monospace}
+#panel{--bench-text:var(--bench-side-text);--bench-heading:var(--bench-side-heading);--bench-label:var(--bench-side-label);border-left:1px solid var(--line);background:var(--panel);padding:16px 13px;overflow:auto}h1,h2,h3{font-family:var(--bench-serif);line-height:1.28}#panel h2{font-size:var(--bench-heading);margin:0 0 12px}
+#panel .pin-token{font-size:inherit}
+#part-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:16px}#part-list button{border:1px solid var(--line);text-align:left;padding:6px 8px;min-height:54px;overflow-wrap:anywhere;font-size:var(--bench-text)}#part-list small{display:block;font:var(--bench-label) Consolas,monospace}#part-list [aria-pressed=true]{background:var(--ink);color:#fff}
+#wire-list button{width:100%;border-top:1px solid var(--line);min-height:44px;display:grid;grid-template-columns:12px auto minmax(0,1fr);align-items:center;gap:8px;text-align:left;font-size:var(--bench-text)}#wire-list button:last-child{border-bottom:1px solid var(--line)}#wire-list button[aria-pressed=true]{background:#eae7dc}#wire-list i{width:12px;height:3px;border-radius:2px;flex:none}#wire-list [data-focus=muted] i{opacity:.35}#wire-list b{font-weight:600}#wire-list small{overflow-wrap:anywhere;text-align:right;color:#45463f;font:var(--bench-label)/1.35 Consolas,"Microsoft YaHei",monospace}
+#render-note{position:absolute;bottom:12px;left:12px;max-width:80%;margin:0;padding:5px 9px;background:var(--panel);font-size:var(--bench-text)}
+#workspace:fullscreen,#workspace.is-expanded{width:100%;height:100%;background:var(--desk)}#workspace.is-expanded{position:fixed;inset:0;z-index:20}
+.read{max-width:960px;margin:0 auto;padding:20px clamp(16px,4vw,48px) 48px}.read article,.read li{border-bottom:1px solid var(--line);padding:10px 0}.read h2{font-size:var(--bench-heading)}.read h3,.read p{margin:.3em 0}.read small{color:var(--muted);font-size:var(--bench-label)}
+#code{display:grid;grid-template-columns:clamp(165px,17vw,255px) minmax(0,1fr) clamp(245px,23vw,355px);height:calc(100dvh - var(--bench-bar-size))}#file-list,#guide{background:var(--panel);padding:14px;overflow:auto}#file-list button,#guide button{display:block;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:8px 0;font-size:var(--bench-text);overflow-wrap:anywhere}#file-list [aria-pressed=true]{font-weight:700}#code-main{min-width:0;background:#1e1e1e;display:flex;flex-direction:column}#file-head span{min-width:0;overflow-wrap:anywhere}#file-head button{flex:none}#file-head{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:7px 11px;background:var(--desk);font:var(--bench-control) Consolas,monospace}
+#source{margin:0;overflow:auto;flex:1;color:#ddd;font:var(--bench-code)/1.65 var(--bench-mono);tab-size:4}#source .row{display:block;min-width:max-content}#source .active{background:#38392f}#source .ln{display:inline-block;width:4.3em;padding-right:1em;text-align:right;color:#96968b;user-select:none}.kw{color:#85bfff}.str{color:#e2aa8f}.num{color:#b4d399}.com{color:#94b786}#guide h2{font-size:var(--bench-title)}#guide p{font-size:var(--bench-text)}#mobile-panel{display:none}
+@media(max-width:820px){#workspace{height:calc(100dvh - var(--bench-bar-size));display:block;position:relative}#viewport{height:100%}#mobile-panel{display:block}#panel{display:none;position:absolute;right:8px;top:3.4rem;max-width:calc(100% - 16px);width:360px;max-height:65%;border:1px solid var(--line);box-shadow:0 4px 14px #29281f20}#panel.open{display:block}#code{height:auto;display:block}#file-list button{width:auto;display:inline-block;margin-right:12px}#source{height:50dvh;flex:none}#file-list,#guide{padding:10px}}
+#file-list{border-right:1px solid var(--line)}#file-list h2,#guide h2{font-size:var(--bench-title);margin:0 0 12px}
+#file-list button{padding:8px;border:0}#file-list button small{display:block;font:var(--bench-control)/1.5 Consolas,monospace}
+#file-list button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#file-list details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#file-list summary{cursor:pointer}
+#file-lines{margin-left:auto;white-space:nowrap;font:var(--bench-label) Consolas,monospace}
+#guide{border-left:1px solid var(--line)}#guide p{line-height:1.7}
+#guide .stop{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);border-bottom:0}
+#guide .stop small{margin-left:auto;flex:none;white-space:nowrap;color:#795c30;font:var(--bench-label) Consolas,monospace}
+#guide h3{font:var(--bench-control) "Segoe UI",sans-serif;margin-bottom:3px}
+#guide .related{text-decoration:underline;color:#594b32;font:var(--bench-control)/1.6 Consolas,monospace}
+#source .active{background:#303239;box-shadow:inset 3px 0 #d7ba7d}
+@media(max-width:820px){#file-list button{width:auto}#file-head{flex-wrap:wrap}#file-head span{flex:1 1 9rem}}
+.bench-stage-help{position:absolute;bottom:12px;left:14px;right:12px;color:var(--muted);font-size:var(--bench-meta);pointer-events:none}
+.bench-wiring-note{margin:0 0 13px;color:var(--muted);font-size:var(--bench-side-text);line-height:1.55}
+@media(max-width:700px){.bench-stage-help{font-size:var(--bench-meta);left:10px}}
+/* Final role sizes at a 16px browser default. Keep type independent of viewport width. */
+:root {
+  --bench-paper:#eeede6;
+  --bench-ink:#211f1c;
+  --bench-rule:#cac8be;
+  --bench-sans:"Segoe UI","Microsoft YaHei",sans-serif;
+  --bench-serif:Georgia,"Songti SC",SimSun,serif;
+  --bench-mono:Consolas,"Microsoft YaHei",monospace;
+  --bench-brand:1.75rem;
+  --bench-platform:1.125rem;
+  --bench-title:1rem;
+  --bench-nav:.875rem;
+  --bench-text:.875rem;
+  --bench-control:.875rem;
+  --bench-code:.875rem;
+  --bench-label:.8125rem;
+  --bench-meta:.75rem;
+  --bench-heading:1.125rem;
+  --bench-side-heading:1rem;
+  --bench-side-text:.875rem;
+  --bench-side-label:.8125rem;
+  --bench-bar-size:3.25rem;
+  --bench-model-bar-size:var(--bench-bar-size);
+}
+.bench-bar,.bench-bar *{box-sizing:border-box}
+.bench-bar{min-height:var(--bench-bar-size);width:100%;display:flex;align-items:center;gap:28px;padding:0 18px;margin:0;border:0;border-bottom:1px solid var(--bench-rule);background:var(--bench-paper);color:var(--bench-ink);font:var(--bench-text)/1.4 var(--bench-sans)}
+.bench-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;margin:0}
+.bench-bar .bench-brand{flex:none;white-space:nowrap;font:700 var(--bench-brand)/1 var(--bench-serif);letter-spacing:-.05em}
+.bench-brand em{font-weight:500}
+.bench-bar .bench-divider{color:#817e71;font:var(--bench-title)/1 var(--bench-serif)}
+.bench-bar .bench-name{flex:none;white-space:nowrap;font:650 var(--bench-platform)/1.35 var(--bench-sans)}
+.bench-bar .bench-title{min-width:0;max-width:24rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:550 var(--bench-title)/1.35 var(--bench-sans);letter-spacing:0;color:var(--bench-ink)}
+.bench-bar .bench-nav{position:static;align-self:stretch;display:flex;align-items:stretch;gap:18px;min-width:0;max-width:100%;padding:0;margin:0;border:0;background:transparent}
+.bench-bar .bench-nav button{display:inline-flex;align-items:center;flex:none;margin:0;padding:1px 0 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#504d44;font:400 var(--bench-nav)/1.4 var(--bench-sans);white-space:nowrap;cursor:pointer}
+.bench-bar .bench-nav [aria-current=page]{border-bottom-color:var(--bench-ink);color:var(--bench-ink);font-weight:650}
+.bench-actions{margin-left:auto}.bench-actions .text-button{font-size:var(--bench-control)}
+.bench-bar button:focus-visible{outline:2px solid #706449;outline-offset:-3px}
+@media(max-width:900px){
+  :root{--bench-bar-size:5.5rem;--bench-model-bar-size:3rem}
+  .bench-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 8px;padding:0 12px}
+  .bench-bar:is([data-bench-view=model],[data-bench-view=hardware]){min-height:var(--bench-model-bar-size);grid-template-rows:auto}
+  .bench-bar .bench-nav{grid-column:1/-1;grid-row:2;flex-wrap:wrap;gap:0 14px}
+  .bench-nav button{min-height:40px}
+  .bench-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:620px){
+  :root{--bench-model-bar-size:4.5rem;--bench-bar-size:7.1rem}
+  .bench-bar{padding:0 10px}
+  .bench-bar .bench-identity{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:2px 7px;align-content:center}
+  .bench-identity .bench-title{grid-column:1/-1}
+}
+.bench-bom{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font:400 var(--bench-text)/1.5 var(--bench-sans)}
+.bench-bom th,.bench-bom td{padding:11px 12px 11px 0;border-bottom:1px solid var(--bench-rule);vertical-align:top;overflow-wrap:anywhere}
+.bench-bom th{color:#625f54;font-weight:600}
+.bench-bom th:first-child{width:31%}
+.bench-bom :is(th,td):last-child{padding-right:0}
+@media(max-width:420px){.bench-bom th:first-child{width:35%}}
+
+.bench-list-page{margin:0;background:var(--bench-paper);color:var(--bench-ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.bench-list-page *{box-sizing:border-box}.bench-list-page main{max-width:60rem;margin:0 auto;padding:clamp(12px,3vw,36px)}
+
+.flash-page h2{margin:0 0 18px}.flash-page dl{margin:0 0 18px}
+.flash-page dl div{display:grid;grid-template-columns:6em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--bench-rule)}
+.flash-page dd{margin:0}.flash-page dt,.flash-page [role=status]{color:#605e54}
+.flash-page button{padding:8px 15px;border:1px solid var(--bench-rule);border-radius:3px;font:inherit}
+#flash-open,#flash-start{background:var(--bench-ink);color:white}
+.flash-page button:disabled{opacity:.55;cursor:default}.flash-page dialog{max-width:min(29rem,90vw);background:var(--bench-paper);border:1px solid var(--bench-rule);color:inherit;padding:20px}
+.flash-page dialog::backdrop{background:#211f1c55}.flash-page input{display:block;max-width:100%;margin:.65em 0}
+
+#workspace,#code{height:calc(100dvh - var(--bench-visible-bar,var(--bench-bar-size)))}
+#workspace:fullscreen,#workspace.is-expanded{height:100%}
+#wire-list .socket-pair{display:none}
+#wire-list [aria-pressed=true] .socket-pair:not(:empty){display:block;grid-column:2/-1;text-align:right;color:var(--ink);font:var(--bench-side-label)/1.4 Consolas,monospace}
+@media(max-width:820px){#code{height:auto}}
+</style></head>
+<body><header class="bench-bar" data-bench-view="experiment"><div class="bench-identity"><strong class="bench-brand">Made by <em>Z</em></strong><span class="bench-divider" aria-hidden="true">|</span><strong class="bench-name">AI硬件试验台</strong><h1 class="bench-title" title="按钮切换板载灯">按钮切换板载灯</h1></div><nav class="bench-nav" aria-label="实验导航"><button type="button" data-tab="hardware">硬件清单</button><button type="button" data-tab="wiring" aria-current="page">互动接线</button><button type="button" data-tab="code">代码</button><button type="button" data-tab="run">运行与状态</button></nav></header>
+<main><section id="workspace" aria-label="互动接线"><div id="viewport"><canvas id="bench-canvas" aria-label="三维实物接线台，左键拖空白旋转，右键拖动平移，滚轮缩放"></canvas><span class="terminal-label" hidden></span><span class="terminal-label" hidden></span><p id="render-note" role="status" hidden></p><div class="bench-stage-help">左键拖空白旋转 · 右键拖动平移 · 滚轮或双指缩放 · 点接线看两端</div><div class="tools"><button id="mobile-panel" aria-controls="panel" aria-expanded="false">接法</button><button id="reset" title="恢复初始视角和装配位置">复位</button><button id="fullscreen">全屏</button></div></div><aside id="panel"><h2>元件与接法</h2><div id="part-list"></div><div id="wire-list"></div></aside></section>
+<section id="hardware" class="read" aria-label="硬件清单" hidden><table class="bench-bom" aria-label="硬件清单"><thead><tr><th scope="col">用途与数量</th><th scope="col">推荐型号 / 购买关键词</th></tr></thead><tbody><tr><td>主控 ×1</td><td>原版 Raspberry Pi Pico · 已焊排针</td></tr><tr><td>按键 ×1</td><td>SciencePurchase 两脚常开 · 6 × 6 × 7 mm · 脚距 5.08 mm</td></tr><tr><td>数据线 ×1</td><td>可传数据的 Micro-USB 线</td></tr><tr><td>面包板 ×1</td><td>400 孔面包板 · 85 × 55 mm</td></tr><tr><td>外部电源 ×1</td><td>稳压输出 5V · GND</td></tr><tr><td>杜邦线</td><td>2.54 mm · 按图中端子选公头或母头</td></tr></tbody></table></section>
+<section id="code" hidden><aside id="file-list" aria-label="项目文件"><h2>项目文件</h2></aside><article id="code-main"><div id="file-head"><span></span><small id="file-lines"></small><button class="small">保存源码</button></div><pre id="source" tabindex="0"></pre></article><aside id="guide"></aside></section>
+<section id="run" class="read" hidden><h2 id="method"></h2><ol id="steps"></ol><h3>实物验证</h3><div id="checks"></div></section></main>
+<noscript>启用 JavaScript 后可以打开三维装配和接线清单。</noscript>
+<script id="experiment" type="application/json">{"title":"按钮切换板载灯","goal":"短按一次切换灯的亮灭，按住时保持。","parts":[{"id":"pico","name":"Raspberry Pi Pico（原版非无线 RP2040）","pins":["GP15","GND","VSYS"],"notes":"独立运行时由 5 V 轨接 VSYS。连接 USB 传脚本前先断开外置电源的正极跳线。","modelEvidence":{"variant":"Raspberry Pi Pico，原版非无线 RP2040","geometry":"documented","verifiedPins":["GP15","GND","VSYS"],"sources":[{"title":"Raspberry Pi Pico 官方机械尺寸","url":"https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008308-DS-1-pico-product-brief.pdf","scope":["geometry"]},{"title":"Pico R3 官方引脚图","url":"https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008309-DS-1-Pico-R3-A4-Pinout.pdf","scope":["pinout"]},{"title":"Raspberry Pi Pico 数据手册 §4.5 供电","url":"https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf","scope":["power","pinout"]}],"unknowns":["连接器和芯片外壳的细节为示意"],"sizeMm":[51,21,1],"pinRowsMm":[[-24.13,-8.89,2.54,0,20],[-24.13,8.89,2.54,0,20]],"supplyInputs":{"VSYS":["5V","3.3V"]}},"short":"Pico","powerPins":{"VSYS":"5V","GND":"GND"},"groundRail":"J-"},{"id":"key","name":"两脚常开按钮","pins":["触点 A","触点 B"],"notes":"标签 A、B 为图中标记，用于区分同一开关的两个触点。","short":"按钮","powerPins":{"触点 B":"GND"},"modelEvidence":{"variant":"SciencePurchase 两脚常开按钮 · 6 × 6 × 7 mm / 0.2 英寸脚距","geometry":"documented","sizeMm":[6,6,7],"verifiedPins":["触点 A","触点 B"],"sources":[{"title":"SciencePurchase 两脚按钮规格与安装脚距","url":"https://shop.app/products/8621954400493/momentary-tactile-push-button-switch-2-pin-through-hole-mount-for-pcb-or","scope":["geometry","pinout"]}],"pinRowsMm":[[-2.54,0,5.08,0,2]]},"groundRail":"J-"},{"id":"led","name":"板载指示灯","pins":[],"notes":"板上已接 GP25，程序直接控制。","onboard":"pico"},{"id":"bench-psu","name":"外部电源","short":"外部电源","type":"5V / 3.3V / GND","pins":["5V","3.3V","GND"]},{"id":"BB1","name":"面包板 1","short":"BB1","type":"400 孔面包板","pins":["A+","A-","J+","J-"]}],"wires":[{"id":"key-signal","name":"按钮信号","from":["pico","GP15"],"to":["key","触点 A"],"status":"confirmed","kind":"signal"},{"id":"supply/BB1/A%2B","name":"5V 进线","kind":"power","status":"confirmed","net":"5V","from":["bench-psu","5V"],"to":["BB1","A+"]},{"id":"supply/pico/VSYS","name":"Pico 5V","kind":"power","status":"confirmed","net":"5V","from":["BB1","A+"],"to":["pico","VSYS"]},{"id":"supply/BB1/J-","name":"GND 进线","kind":"ground","status":"confirmed","net":"GND","from":["bench-psu","GND"],"to":["BB1","J-"]},{"id":"supply/pico/GND","name":"Pico GND","kind":"ground","status":"confirmed","net":"GND","from":["BB1","J-"],"to":["pico","GND"]},{"id":"supply/key/%E8%A7%A6%E7%82%B9%20B","name":"按钮 GND","kind":"ground","status":"confirmed","net":"GND","from":["BB1","J-"],"to":["key","触点 B"]}],"files":[{"path":"main.py","role":"读按键，确认一次稳定按下后切换板载灯。","stops":[{"find":"button = Pin(15,","note":"给输入开启内部上拉。按下按钮把 GP15 接到地，读数变为 0。","wire":"key-signal","label":"读取按键","line":5},{"find":"ticks_diff(now, changed_at) >= 30","note":"输入稳定约 30 毫秒才承认状态改变，过滤短暂的触点抖动。","label":"确认按下","line":18},{"find":"led.value(led_command)","note":"把新指令送到板载指示灯。日志记录下发指令，实际亮灭用眼睛观察。","label":"切换板载灯","line":22}],"label":"主程序","guideTitle":"按一次，灯怎样切换？","text":"from machine import Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\n\n# Original non-wireless Raspberry Pi Pico (RP2040).\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nled = Pin(25, Pin.OUT, value=0)\nstable = button.value()\ncandidate = stable\nchanged_at = ticks_ms()\nled_command = 0\n\nwhile True:\n    now = ticks_ms()\n    sample = button.value()\n    if sample != candidate:\n        candidate = sample\n        changed_at = now\n    elif candidate != stable and ticks_diff(now, changed_at) >= 30:\n        stable = candidate\n        if stable == 0:\n            led_command = 1 - led_command\n            led.value(led_command)\n            print(\"led_command=\", led_command, sep=\"\")\n    sleep_ms(5)\n","sha256":"f43b519b637a52a4bb9baabc557ecb7cc7d69e71cb4b82ce843bba1051ec5185"}],"run":{"method":"MicroPython 设备脚本","steps":["先拔掉外置电源正极跳线，再接 USB 传程序。","若板上尚未安装 MicroPython，按原版 Pico 的官方说明使用 BOOTSEL 加载对应 UF2。已安装的板子直接进入下一步。","在 Thonny 中选择 Raspberry Pi Pico 的 MicroPython 解释器，把此例的 main.py 保存到 Pico 上并复位。","拔下 USB，再接回外置电源的 5 V 跳线，给 VSYS 和公共地供电后测试按钮。"],"kind":"script"},"checks":[{"action":"按钮松开时上电","expect":"板载灯开始为灭。"},{"action":"短按，随后保持按住","expect":"灯亮一次，持续按住时保持。"},{"action":"松开再按","expect":"灯熄灭，日志回报 led_command=0。"}],"hardwareList":[["主控 ×1","原版 Raspberry Pi Pico · 已焊排针"],["按键 ×1","SciencePurchase 两脚常开 · 6 × 6 × 7 mm · 脚距 5.08 mm"],["数据线 ×1","可传数据的 Micro-USB 线"],["面包板 ×1","400 孔面包板 · 85 × 55 mm"],["外部电源 ×1","稳压输出 5V · GND"],["杜邦线","2.54 mm · 按图中端子选公头或母头"]],"breadboards":[{"profile":"STD400","id":"BB1","x":0,"z":0,"spec":{"model":"400 孔面包板","sizeMm":[85,55,8.5],"columns":30,"railSections":[5],"railStartX":[-34.29,-19.05,-3.81,11.43,26.67],"railZ":[-22.86,-20.32,20.32,22.86],"source":"工作台面包板规格图；高度为展示近似","continuousRailMarkings":true,"joinEdgeMm":17.78}}],"view":"experiment","hardwareVerification":{"kind":"bundled-example"}}</script>
+<script src="../physical-bench/three-lighting.js"></script><script src="../physical-bench/three-kit.min.js"></script>
+<script src="../physical-bench/model-tools.js"></script><script src="../physical-bench/breadboard.js"></script>
+<script id="bench-model-factory" src="models.js"></script><script src="../physical-bench/wire-focus.js"></script><script src="../physical-bench/stage.js"></script><script src="../physical-bench/reader.js"></script></body></html>

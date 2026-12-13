@@ -1,0 +1,13 @@
+<section id="run" class="read flash-page" aria-label="烧录" hidden>
+<h2>烧录固件</h2>
+<dl><div><dt>目标板</dt><dd>__TARGET__</dd></div><div><dt>USB 接口</dt><dd>__USB__</dd></div></dl>
+<button type="button" id="flash-open">烧录固件</button><p id="flash-status" role="status">等待选择设备。</p>
+<dialog id="flash-dialog" aria-labelledby="flash-title"><h2 id="flash-title">写入所选开发板？</h2>
+<p>写入将覆盖本项目镜像所占用的闪存区域。</p>
+<p id="flash-detail" role="status"></p><button type="button" id="flash-cancel" autofocus>取消</button>
+<button type="button" id="flash-start">确认并选择串口</button></dialog>
+<div class="run-instructions">
+  <div><h3>操作步骤</h3><p id="method"></p><ol id="steps"></ol></div>
+  <div id="bench-self-test"><h3>实物自检</h3><p id="test-progress" aria-live="polite">等待实物验证</p><div id="checks"></div></div>
+</div>
+</section>

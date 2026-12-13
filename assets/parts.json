@@ -1,0 +1,60 @@
+{
+  "espressif-c3-m1": {
+    "name": "乐鑫 ESP32-C3-DevKitM-1",
+    "match": ["ESP32-C3-DevKitM-1"],
+    "chip": "ESP32-C3",
+    "rows": [15, 15],
+    "avoid": [8, 20, 21],
+    "headers": [[ "GND","3V3","3V3","IO2","IO3","GND","RST","GND","IO0","IO1","IO10","GND","5V","5V","GND" ],[ "GND","TX","RX","GND","IO9","IO8","GND","IO7","IO6","IO5","IO4","GND","IO18","IO19","GND" ]],
+    "identify": "只匹配原厂 DevKitM-1。对照指南的两列连接器编号及 1 脚方向，不能将编号顺序当作照片左右。板载灯占 IO8，下载串口用 RX、TX。",
+    "buy": "选已焊向下直排针、能跨中槽且留出跳线孔的款式。核对 Micro-USB 数据线。SuperMini 另查。",
+    "power": "优先单独 USB 供主板。排针 5V、3V3 为其他供电选项，不能据此认定可带外设的电流。",
+    "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html"
+  },
+  "espressif-s3-c1-v11": {
+    "name": "乐鑫 ESP32-S3-DevKitC-1 v1.1",
+    "match": ["ESP32-S3-DevKitC-1","v1.1"],
+    "chip": "ESP32-S3",
+    "rows": [22, 22],
+    "avoid": [38, 43, 44],
+    "identify": "核对原厂 v1.1 和模组全称。板载灯为 GPIO38。双 Type-C 兼容板另查，不能套用此表。",
+    "buy": "核对两列排距和已焊直排针，区分 USB 转串口与原生 USB，确认存储器版本。按官方 J1、J3 表逐行定位。",
+    "power": "先选一种供电路径。八线存储器版本避开 GPIO35 至 37。外供能力查实际电路和器件余量。",
+    "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+  },
+  "adafruit-aht20-4566": {
+    "name": "Adafruit AHT20 温湿度模块 4566",
+    "match": ["Adafruit","AHT20","4566"],
+    "interface": "I2C",
+    "address": "0x38",
+    "pins": ["VIN","GND","SCL","SDA"],
+    "roles": {"SCL":"SCL","SDA":"SDA"},
+    "requiredPower": {"VIN":"3.3V","GND":"GND"},
+    "identify": "仅限该转接板。I²C 地址固定，SCL 和 SDA 各有 10 kΩ 上拉至 VIN。核对实际修订版、板载灯和针序。",
+    "buy": "确认已焊向下直排针及孔距，单有 QT 插座或附送未焊排针不能直接插板。驱动查 Adafruit AHTX0。",
+    "power": "在本工作台用 3.3V 直连逻辑。核实整板电流，同总线其他上拉需要并联计算。",
+    "source": "https://learn.adafruit.com/adafruit-aht20/pinouts",
+    "product": "https://www.adafruit.com/product/4566"
+  },
+  "adafruit-key-367": {
+    "name": "Adafruit 367 常开轻触按钮",
+    "match": ["Adafruit","367"],
+    "interface": "BUTTON",
+    "identify": "6 mm 轻触开关。核实四脚触点图、常通两组和插入方向，按下才把两组接通。",
+    "buy": "核对触点脚距与面包板适配。按实际用量列个数，整包数量另算。",
+    "power": "无源，采用不同触点组的输入脚和地，输入启用合适上拉。不能串接负载。",
+    "source": "https://www.adafruit.com/product/367"
+  },
+  "waveshare-lcd-15867": {
+    "name": "微雪 1.3inch LCD Module 15867",
+    "match": ["15867","ST7789"],
+    "interface": "SPI",
+    "pins": ["VCC","GND","DIN","CLK","CS","DC","RST","BL"],
+    "roles": {"DIN":"MOSI","CLK":"SCK","CS":"CS","DC":"DC","RST":"RST"},
+    "requiredPower": {"VCC":"3.3V","GND":"GND"},
+    "identify": "核对 240×240 ST7789 SPI 八线模块。端子清单仅表明功能，不代表插接次序。核实 BL 电路后才分配。",
+    "buy": "仅 PH2.0 线座的版本不能直接插 2.54 mm 免焊面包板。须有匹配的插板转接和承托方案，否则换款。",
+    "power": "本卡仅考虑 3.3V 主电源和逻辑。先查背光驱动、峰值与控制方式，不能默认 GPIO 供背光。",
+    "source": "https://www.waveshare.com/1.3inch-LCD-Module.htm"
+  }
+}
