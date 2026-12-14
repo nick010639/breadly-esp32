@@ -1,4 +1,4 @@
 interface:
-  display_name: "Breadly ESP32"
+  display_name: "breadly-esp32"
   short_description: "Build ESP32 projects with step-by-step 3D breadboard wiring"
   brand_color: "#12634F"

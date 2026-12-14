@@ -4,7 +4,7 @@
 
 ## 默认首屏
 
-可下载[ESP32-S3 番茄钟演示](https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html)对照操作。相机略俯视桌面，近端和远端有透视差，能看见 PCB 边缘、排针长度、面包板沟槽和跳线在桌面上方的高度。初始画面应能把模型与手中实物对应起来。明确要求二维原理图时按用户要求交付，或在三维页面里把原理图作为辅助视图。
+可下载[ESP32-S3 番茄钟演示](https://github.com/nick010639/breadly-esp32/releases/latest/download/esp32-s3-pomodoro.html)对照操作。相机略俯视桌面，近端和远端有透视差，能看见 PCB 边缘、排针长度、面包板沟槽和跳线在桌面上方的高度。初始画面应能把模型与手中实物对应起来。明确要求二维原理图时按用户要求交付，或在三维页面里把原理图作为辅助视图。
 
 采用米白工作面、深色文字和细分隔线。左上角始终显示「Made by Z | AI硬件试验台　项目短标题」，署名中的 Z 为斜体。项目名之后才放适用的标签。复用 scripts/page_shell.py 的 render_header 和 assets/physical-bench/shell.css；原有专用渲染器也用这两个文件生成同款顶栏。
 

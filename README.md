@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/images/breadly.svg" width="36" height="36" alt=""> Breadly ESP32</h1>
+<h1 align="center"><img src="docs/images/breadly.svg" width="36" height="36" alt=""> breadly-esp32</h1>
 <p align="center"><strong>Vibe Coding for Hardware</strong></p>
 
 Breadly is an **ESP32 Agent Skill for Codex**. Describe a device in one sentence and confirm your parts. Get one offline guide with 3D models of your hardware, interactive breadboard wiring, source code and flashing instructions.
@@ -9,21 +9,21 @@ Breadly is an **ESP32 Agent Skill for Codex**. Describe a device in one sentence
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="docs/images/license.svg"></a>
   <a href="SKILL.md"><img alt="Codex Skill" src="docs/images/agent.svg"></a>
-  <a href="https://nick010639.github.io/esp32-build/"><img alt="ESP32-S3 demo" src="docs/images/demo.svg"></a>
+  <a href="https://nick010639.github.io/breadly-esp32/"><img alt="ESP32-S3 demo" src="docs/images/demo.svg"></a>
 </p>
-<p align="center"><a href="https://nick010639.github.io/esp32-build/"><strong>▶ Live demo</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/nick010639/esp32-build/releases/latest">Download Skill</a></p>
+<p align="center"><a href="https://nick010639.github.io/breadly-esp32/"><strong>▶ Live demo</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/nick010639/breadly-esp32/releases/latest">Download Skill</a></p>
 
-[![A desk timer taking shape, from an empty breadboard through wire-by-wire assembly to source code and flashing guidance](docs/images/tour-en.gif)](https://nick010639.github.io/esp32-build/)
+[![A desk timer taking shape, from an empty breadboard through wire-by-wire assembly to source code and flashing guidance](docs/images/tour-en.gif)](https://nick010639.github.io/breadly-esp32/)
 
 ## From one sentence to a desk timer
 
 > “I want a quiet Pomodoro timer. Show the countdown on a color screen. Give me two buttons to adjust the time and one to start or pause.”
 
-**What you get after confirming the parts** · The [ESP32-S3 example](https://nick010639.github.io/esp32-build/) has 27 guided steps, two 830-point breadboards, an ST7789 display, three switches and 20 jumpers. Click the middle button’s wire to see both sockets. In the source reader, follow the timer logic to the line that chooses a long break every fourth round.
+**What you get after confirming the parts** · The [ESP32-S3 example](https://nick010639.github.io/breadly-esp32/) has 27 guided steps, two 830-point breadboards, an ST7789 display, three switches and 20 jumpers. Click the middle button’s wire to see both sockets. In the source reader, follow the timer logic to the line that chooses a long break every fourth round.
 
 The demo interface is in Chinese. Start with **互动接线** (Wiring) → **带我搭建** (Guide me). On a phone, tap **接法** first. You can explore the entire build without plugging in a board.
 
-[Download the offline demo](https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html) · [Static view](docs/images/workbench.png)
+[Download the offline demo](https://github.com/nick010639/breadly-esp32/releases/latest/download/esp32-s3-pomodoro.html) · [Static view](docs/images/workbench.png)
 
 ## What Breadly does
 
@@ -37,15 +37,15 @@ The demo interface is in Chinese. Start with **互动接线** (Wiring) → **带
 
 ## Quick start
 
-**Just exploring?** [Open the browser demo](https://nick010639.github.io/esp32-build/). You only need a WebGL 2 browser.
+**Just exploring?** [Open the browser demo](https://nick010639.github.io/breadly-esp32/). You only need a WebGL 2 browser.
 
 **Building your own project?** In an empty project folder with Node.js and npm installed, run this command to add the skill to Codex for that project.
 
 ```sh
-npx skills add nick010639/esp32-build --skill esp32-build -a codex
+npx skills add nick010639/breadly-esp32 --skill esp32-build -a codex
 ```
 
-Open that folder in Codex. Type `$` and choose **Breadly ESP32**, or invoke `$esp32-build` directly.
+Open that folder in Codex. Type `$` and choose **breadly-esp32**, or invoke `$esp32-build` directly.
 
 ```text
 $esp32-build I want a desk timer with a color screen and three buttons.
@@ -56,9 +56,9 @@ If you already own parts, send clear pictures of the board, display and switches
 
 ### Manual installation and upgrades
 
-Download `esp32-build-<version>.zip` from [Releases](https://github.com/nick010639/esp32-build/releases/latest). Extract the **contents** into a folder named `esp32-build`. For a personal Codex installation, check that the file is at `~/.agents/skills/esp32-build/SKILL.md` or `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md` on Windows. Keep experiments in a separate folder. Back up an existing installation before replacing it. Choose one installation method to avoid duplicates.
+Download `esp32-build-<version>.zip` from [Releases](https://github.com/nick010639/breadly-esp32/releases/latest). Extract the **contents** into a folder named `esp32-build`. For a personal Codex installation, check that the file is at `~/.agents/skills/esp32-build/SKILL.md` or `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md` on Windows. Keep experiments in a separate folder. Back up an existing installation before replacing it. Choose one installation method to avoid duplicates.
 
-**Breadly ESP32** is the display name. The repository, installation folder and invocation still use `esp32-build`. Existing installations need no rename. Other local agents can read [SKILL.md](SKILL.md) with its sibling files. The skill instructions and detailed engineering references are currently in Chinese.
+The repository and Codex menu use **breadly-esp32**. Existing installations keep the `esp32-build` folder and the `$esp32-build` shortcut. No migration is required. Other local agents can read [SKILL.md](SKILL.md) with its sibling files. The skill instructions and detailed engineering references are currently in Chinese.
 
 ## Six ways to use it
 
@@ -130,6 +130,6 @@ Proposed next steps include English controls for the interactive lesson, more ph
 
 ## Made by Z
 
-[Report an issue or suggest a project](https://github.com/nick010639/esp32-build/issues) · [Chinese beginner tutorial](README.zh-CN.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+[Report an issue or suggest a project](https://github.com/nick010639/breadly-esp32/issues) · [Chinese beginner tutorial](README.zh-CN.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
 
 Include the exact board variant, reproduction steps and first error. Remove sensitive details before posting.

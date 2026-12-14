@@ -1,9 +1,9 @@
 ---
 name: esp32-build
-description: "Breadly ESP32 helps beginners choose parts, plan breadboard wiring, build firmware and troubleshoot ESP32 prototypes. Use it for ESP32 projects with displays, buttons, sensors or AI features. Check the actual parts before generating an interactive 3D wiring diagram, source code and flashing guide in one offline HTML file. Breadly AI 硬件实验台适合 ESP32 零基础入门、选件、接线、小游戏和排错。"
+description: "breadly-esp32 helps beginners choose parts, plan breadboard wiring, build firmware and troubleshoot ESP32 prototypes. Use it for ESP32 projects with displays, buttons, sensors or AI features. Check the actual parts before generating an interactive 3D wiring diagram, source code and flashing guide in one offline HTML file. Breadly AI 硬件实验台适合 ESP32 零基础入门、选件、接线、小游戏和排错。"
 ---
 
-# Breadly ESP32 · Breadly AI 硬件实验台
+# breadly-esp32 · Breadly AI 硬件实验台
 
 把需求写成一句可在实物上看到或听到的结果。用用户的语言，每一步只告诉他做什么、应看到什么、结果不同先查哪一处。术语第一次出现时顺手解释。建表、查资料、写代码、运行检查和纠错由助手做。
 
@@ -91,7 +91,7 @@ description: "Breadly ESP32 helps beginners choose parts, plan breadboard wiring
 
 作为独立文件分发时，只交付生成器输出的 HTML。原始附件留在工程内。
 
-[实验数据与校验工具](references/experiment-data.md)关联端点、源码和教学行号。[ESP32-S3 番茄钟演示](https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html)用于了解操作流程。新实验须依据本次实物重新核对，不沿用演示中的选件记录、接线或固件。
+[实验数据与校验工具](references/experiment-data.md)关联端点、源码和教学行号。[ESP32-S3 番茄钟演示](https://github.com/nick010639/breadly-esp32/releases/latest/download/esp32-s3-pomodoro.html)用于了解操作流程。新实验须依据本次实物重新核对，不沿用演示中的选件记录、接线或固件。
 
 ## 5. 收尾
 

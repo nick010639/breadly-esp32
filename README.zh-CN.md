@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/images/breadly.svg" width="36" height="36" alt=""> Breadly ESP32</h1>
+<h1 align="center"><img src="docs/images/breadly.svg" width="36" height="36" alt=""> breadly-esp32</h1>
 <p align="center"><strong>Vibe Coding for Hardware</strong></p>
 
 **Breadly AI 硬件实验台** 是为 ESP32 新手设计的 Codex 技能。用一句话描述想做的电子产品，确认手里的零件后，AI 会把实物模型、三维面包板接线图、程序和烧录指导放进一个离线互动网页。
@@ -9,17 +9,17 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="docs/images/license.svg"></a>
   <a href="SKILL.md"><img alt="Codex Skill" src="docs/images/agent.svg"></a>
-  <a href="https://nick010639.github.io/esp32-build/"><img alt="ESP32-S3 demo" src="docs/images/demo.svg"></a>
+  <a href="https://nick010639.github.io/breadly-esp32/"><img alt="ESP32-S3 demo" src="docs/images/demo.svg"></a>
 </p>
-<p align="center"><a href="https://nick010639.github.io/esp32-build/"><strong>▶ 在线体验</strong></a> · <a href="#快速安装">快速安装</a> · <a href="https://github.com/nick010639/esp32-build/releases/latest">下载 Skill</a> · <a href="https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html">离线演示</a></p>
+<p align="center"><a href="https://nick010639.github.io/breadly-esp32/"><strong>▶ 在线体验</strong></a> · <a href="#快速安装">快速安装</a> · <a href="https://github.com/nick010639/breadly-esp32/releases/latest">下载 Skill</a> · <a href="https://github.com/nick010639/breadly-esp32/releases/latest/download/esp32-s3-pomodoro.html">离线演示</a></p>
 
-[![番茄钟的搭建过程，依次放置主板、彩屏和按键，逐根高亮跳线，再查看对应源码与烧录步骤](docs/images/tour-zh.gif)](https://nick010639.github.io/esp32-build/)
+[![番茄钟的搭建过程，依次放置主板、彩屏和按键，逐根高亮跳线，再查看对应源码与烧录步骤](docs/images/tour-zh.gif)](https://nick010639.github.io/breadly-esp32/)
 
 ## 从一句话到一台番茄钟
 
 > 我想做一台安静的桌面番茄钟。彩屏显示倒计时，两个按键增减时间，中间的按键控制开始和暂停。
 
-**确认具体零件后，能做出什么？** [在线打开成品](https://nick010639.github.io/esp32-build/)，你会看到两块面包板、一块 ESP32-S3 N16R8、一块 ST7789 彩屏、三个按键和 20 根跳线。点击「带我搭建」，用 27 步看清每个元件和每根线的位置。手机上先点「接法」。[查看静态图](docs/images/workbench.png)
+**确认具体零件后，能做出什么？** [在线打开成品](https://nick010639.github.io/breadly-esp32/)，你会看到两块面包板、一块 ESP32-S3 N16R8、一块 ST7789 彩屏、三个按键和 20 根跳线。点击「带我搭建」，用 27 步看清每个元件和每根线的位置。手机上先点「接法」。[查看静态图](docs/images/workbench.png)
 
 想知道中键为什么能暂停？点「开始或暂停」，三维图会标出跳线两端的孔位。再到「代码」里打开「专注与休息」，就能对照程序看按键如何工作。
 
@@ -32,17 +32,17 @@
 
 ## 快速安装
 
-**只想体验**，直接打开[番茄钟演示](https://nick010639.github.io/esp32-build/)，使用支持 WebGL 2 的浏览器即可。看演示不需要连接开发板。
+**只想体验**，直接打开[番茄钟演示](https://nick010639.github.io/breadly-esp32/)，使用支持 WebGL 2 的浏览器即可。看演示不需要连接开发板。
 
 **准备开始制作**，如果电脑已安装 Node.js 和 npm，在一个空项目文件夹中打开终端，运行下面的命令，为当前项目的 Codex 安装技能。
 
 ```sh
-npx skills add nick010639/esp32-build --skill esp32-build -a codex
+npx skills add nick010639/breadly-esp32 --skill esp32-build -a codex
 ```
 
-用 Codex 打开该文件夹，输入 `$` 选择 **Breadly ESP32**，也可以直接输入 `$esp32-build`。品牌已更新，仓库名、技能标识和安装路径保持不变。已安装的用户无需改名。命令安装和 ZIP 安装选一种即可。
+用 Codex 打开该文件夹，输入 `$` 选择 **breadly-esp32**，也可以直接输入 `$esp32-build`。仓库和菜单统一使用 `breadly-esp32`，技能调用和安装目录沿用 `esp32-build`。已安装的用户无需迁移。命令安装和 ZIP 安装选一种即可。
 
-从 [Releases](https://github.com/nick010639/esp32-build/releases/latest) 下载 `esp32-build-版本号.zip`，解压到名为 `esp32-build` 的文件夹。把整个文件夹放进助手的技能目录。以 Codex 为例，安装后入口应为 `~/.agents/skills/esp32-build/SKILL.md`，Windows 下为 `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md`。已有旧版时先备份。
+从 [Releases](https://github.com/nick010639/breadly-esp32/releases/latest) 下载 `esp32-build-版本号.zip`，解压到名为 `esp32-build` 的文件夹。把整个文件夹放进助手的技能目录。以 Codex 为例，安装后入口应为 `~/.agents/skills/esp32-build/SKILL.md`，Windows 下为 `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md`。已有旧版时先备份。
 
 也可以把仓库克隆到一个空目录，让能读写本地文件、执行命令的助手读取其中的 [SKILL.md](SKILL.md)。请把新实验保存在单独的项目文件夹。
 
@@ -63,7 +63,7 @@ npx skills add nick010639/esp32-build --skill esp32-build -a codex
 
 ## 一、最简单的使用方法
 
-在 Codex 输入框中，输入 `$`，选择 `Breadly ESP32`，然后用自然语言描述你的想法。
+在 Codex 输入框中，输入 `$`，选择 `breadly-esp32`，然后用自然语言描述你的想法。
 
 > 已从菜单选好技能时，复制示例第一行之后的需求即可。直接粘贴整段示例时，请保留第一行的 `$esp32-build`。
 
@@ -218,7 +218,7 @@ AI 会结合实际接线、程序配置和硬件型号逐步排查。
 - **鼠标滚轮**　放大缩小。
 - **鼠标左键拖动可移动元件**　调整元件位置。
 
-想先看看效果，可以[打开 ESP32-S3 番茄钟互动教学示范](https://nick010639.github.io/esp32-build/)。
+想先看看效果，可以[打开 ESP32-S3 番茄钟互动教学示范](https://nick010639.github.io/breadly-esp32/)。
 
 注意，默认网页主要用于接线教学、代码阅读和固件烧录，暂不默认提供完整的游戏或电路运行仿真。固件编译成功后，实际硬件运行效果仍需上板验证。
 
@@ -333,7 +333,7 @@ python -B -X utf8 scripts/doctor.py --run build_workbench.py YOUR_PROJECT/experi
 - [实物选定](references/hardware-intake.md) · [元件与模型比对](references/component-research.md) · [供电和信号](references/electrical.md)
 - [项目数据与构建](references/experiment-data.md) · [三维模板](references/physical-template.md) · [实验页验收](references/workbench.md)
 - 运行 `python -B -X utf8 tools/public_release.py`，按公开文件清单打包到 `dist/`。新增运行时资源时请同步更新清单，并用解压后的工具复测自己的项目。
-- 欢迎通过 [Issues](https://github.com/nick010639/esp32-build/issues) 提交最小复现步骤、板型和首条报错。分享前请检查源码、配置和内嵌源码的 HTML，移除私密照片、口令、密钥和设备标识。
+- 欢迎通过 [Issues](https://github.com/nick010639/breadly-esp32/issues) 提交最小复现步骤、板型和首条报错。分享前请检查源码、配置和内嵌源码的 HTML，移除私密照片、口令、密钥和设备标识。
 
 ## 许可
 
