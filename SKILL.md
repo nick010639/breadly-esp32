@@ -1,9 +1,9 @@
 ---
 name: esp32-build
-description: 帮零基础用户把想法做成 ESP32 系列开发板、免焊面包板和成熟外围模块的原型。适用选件、接线、传感器、屏幕、按键、AI 硬件、小游戏和排错。按实际用件核对供电与引脚，生成可逐步搭建、烧录和自检的离线三维 HTML。
+description: "Breadly ESP32 helps beginners choose parts, plan breadboard wiring, build firmware and troubleshoot ESP32 prototypes. Use it for ESP32 projects with displays, buttons, sensors or AI features. Check the actual parts before generating an interactive 3D wiring diagram, source code and flashing guide in one offline HTML file. Breadly AI 硬件实验台适合 ESP32 零基础入门、选件、接线、小游戏和排错。"
 ---
 
-# ESP32 Build
+# Breadly ESP32 · Breadly AI 硬件实验台
 
 把需求写成一句可在实物上看到或听到的结果。用用户的语言，每一步只告诉他做什么、应看到什么、结果不同先查哪一处。术语第一次出现时顺手解释。建表、查资料、写代码、运行检查和纠错由助手做。
 

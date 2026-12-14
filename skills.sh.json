@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Breadly ESP32",
+      "description": "Build ESP32 prototypes with an interactive 3D breadboard, source code and an offline flashing guide.",
+      "skills": [
+        "esp32-build"
+      ]
+    }
+  ]
+}

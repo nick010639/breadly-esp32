@@ -1,259 +1,102 @@
-# ESP32 build · AI 硬件实验台
+<h1 align="center"><img src="docs/images/breadly.svg" width="36" height="36" alt=""> Breadly ESP32</h1>
+<p align="center"><strong>Vibe Coding for Hardware</strong></p>
 
-**[▶ 在线体验 ESP32-S3 番茄钟](https://nick010639.github.io/esp32-build/)** · [下载 Skill](https://github.com/nick010639/esp32-build/releases/latest) · [下载离线演示](https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html) · [查看工作流程](SKILL.md)
+Breadly is an **ESP32 Agent Skill for Codex**. Describe a device in one sentence and confirm your parts. Get one offline guide with 3D models of your hardware, interactive breadboard wiring, source code and flashing instructions.
 
-[![点击打开在线演示。两块面包板上装有 ESP32-S3、彩屏和三个按键，右侧可选择元件和接线。](docs/images/workbench.png)](https://nick010639.github.io/esp32-build/)
+<p align="center">
+  English · <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+</p>
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="docs/images/license.svg"></a>
+  <a href="SKILL.md"><img alt="Codex Skill" src="docs/images/agent.svg"></a>
+  <a href="https://nick010639.github.io/esp32-build/"><img alt="ESP32-S3 demo" src="docs/images/demo.svg"></a>
+</p>
+<p align="center"><a href="https://nick010639.github.io/esp32-build/"><strong>▶ Live demo</strong></a> · <a href="#quick-start">Quick start</a> · <a href="https://github.com/nick010639/esp32-build/releases/latest">Download Skill</a></p>
 
-# ESP32 build 技能使用指南
+[![A desk timer taking shape, from an empty breadboard through wire-by-wire assembly to source code and flashing guidance](docs/images/tour-en.gif)](https://nick010639.github.io/esp32-build/)
 
-你可以把这个技能理解为一个**专门帮助硬件小白制作电子产品的 AI 工程师**。
+## From one sentence to a desk timer
 
-你只需要告诉它想做什么，它就能帮你完成硬件选型、三维建模、接线设计、程序开发、固件编译，最终生成一个可以直接打开的互动教学网页。
+> “I want a quiet Pomodoro timer. Show the countdown on a color screen. Give me two buttons to adjust the time and one to start or pause.”
 
-## 一、最简单的使用方法
+**What you get after confirming the parts** · The [ESP32-S3 example](https://nick010639.github.io/esp32-build/) has 27 guided steps, two 830-point breadboards, an ST7789 display, three switches and 20 jumpers. Click the middle button’s wire to see both sockets. In the source reader, follow the timer logic to the line that chooses a long break every fourth round.
 
-在 Codex 输入框中，输入 `$`，选择 `ESP32 build`，然后用自然语言描述你的想法。
+The demo interface is in Chinese. Start with **互动接线** (Wiring) → **带我搭建** (Guide me). On a phone, tap **接法** first. You can explore the entire build without plugging in a board.
 
-> 下面示例中的 `$ESP32 build` 表示从菜单选中技能。如果菜单里显示的是技能标识，请选 `esp32-build`。选好后，复制示例里第一行之后的需求即可。
+[Download the offline demo](https://github.com/nick010639/esp32-build/releases/latest/download/esp32-s3-pomodoro.html) · [Static view](docs/images/workbench.png)
 
-例如，想做一台掌上小游戏机，可以这样说。
+## What Breadly does
 
-```text
-$ESP32 build
-我想做一个掌上小游戏机，有一块彩色屏幕，
-通过两个按键控制小飞机左右移动，躲避障碍物，
-还能显示分数。
-```
-
-不需要你懂编程，也不需要提前知道用什么开发板。
-
----
-
-## 二、完整的使用流程
-
-```text
-💡 你提出一个想法
-        ↓
-📋 AI 推荐硬件和购买清单
-        ↓
-📷 你发实际购买的零件图片
-        ↓
-🔍 AI 核对型号、尺寸和引脚
-        ↓
-🧊 AI 制作三维硬件模型
-        ↓
-🔌 AI 设计面包板接线
-        ↓
-💻 AI 编写程序并编译固件
-        ↓
-🌐 AI 生成离线互动网页
-        ↓
-🔋 你照图接线、连接开发板、烧录
-        ↓
-✅ 实物运行与测试
-```
-
-整个过程中，你主要负责三件事。
-
-- 说出你想实现的功能。
-- 提供你实际使用的硬件图片。
-- 按照网页接线、选择开发板烧录并观察运行效果。
-
-其余开发工作由 AI 负责。
-
-## 三、6 种常用的使用方式
-
-### ① 只有想法，还没有购买硬件
-
-```text
-$ESP32 build
-我想做一个桌面电子宠物，
-摸它的头会改变表情，长时间没人理它就会睡觉。
-我是新手，请帮我设计一个容易实现的方案。
-```
-
-AI 会先推荐硬件、规格、数量和用途，等你确定实际使用的零件后再开始制作。
-
-### ② 已经有硬件，直接开始制作
-
-上传开发板、屏幕、按键等实物图片，然后输入下面这段话。
-
-```text
-$ESP32 build
-就用我上传图片里的这套硬件，
-帮我制作一个反应速度测试游戏。
-屏幕随机变色后按下按钮，显示我的反应时间。
-请制作完整的互动实验台。
-```
-
-资料齐全时，AI 会直接进入开发流程。
-
-**建议上传的图片**
-
-| 零件 | 建议提供的资料 |
+| Your question | What the ESP32 Agent Skill helps you do |
 | --- | --- |
-| 开发板 | 正面照片、引脚图、尺寸图 |
-| 显示屏 | 能看清引脚文字的正面图 |
-| 按键 | 实物图或商品详情图 |
-| 传感器 | 模块正面图、具体型号 |
-| 舵机 | 商品型号、实物图 |
+| Which parts should I buy? | Compare board variants, module pinouts and dimensions. Ask for a shopping list before committing to a design. |
+| Where does this wire go? | Rotate models based on your parts, step through the assembly and highlight the holes at both ends of a wire. |
+| What does the button do? | Jump between code notes and the corresponding wire. Save individual source files. |
+| Can I flash this build? | Compile the project, check its firmware images and review the target board before you select a serial port. |
+| Can I share the lesson? | Hand someone a single HTML file with the 3D scene, code, instructions and checks. |
 
-也可以直接提供商品链接，并说明购买的是哪个选项。
+## Quick start
 
-### ③ 只想生成购物清单
+**Just exploring?** [Open the browser demo](https://nick010639.github.io/esp32-build/). You only need a WebGL 2 browser.
 
-```text
-$ESP32 build
-我想制作一个可以显示温度、湿度和时间的桌面摆件。
-预算50元以内，只给我生成硬件采购清单，
-附上淘宝搜索关键词。
+**Building your own project?** In an empty project folder with Node.js and npm installed, run this command to add the skill to Codex for that project.
+
+```sh
+npx skills add nick010639/esp32-build --skill esp32-build -a codex
 ```
 
-AI 会生成一个精简的 HTML 采购清单。
-
-### ④ 只想制作一个三维硬件模型
+Open that folder in Codex. Type `$` and choose **Breadly ESP32**, or invoke `$esp32-build` directly.
 
 ```text
-$ESP32 build
-根据我上传的开发板图片，
-制作一个可以360度旋转、缩放观察的三维模型。
-只展示模型，不需要接线和代码。
+$esp32-build I want a desk timer with a color screen and three buttons.
+I have no parts yet. Suggest a beginner-friendly shopping list first.
 ```
 
-适合制作硬件展示、教学素材和产品介绍。
+If you already own parts, send clear pictures of the board, display and switches or specify their exact variants. Include pin labels, dimensions and a pinout if available. Breadly waits for your choice before planning the wiring. Once you confirm the parts, it checks references, models the assembly, maps wires to code and builds the guide. You connect and test the real device.
 
-### ⑤ 给已有项目增加功能
+### Manual installation and upgrades
+
+Download `esp32-build-<version>.zip` from [Releases](https://github.com/nick010639/esp32-build/releases/latest). Extract the **contents** into a folder named `esp32-build`. For a personal Codex installation, check that the file is at `~/.agents/skills/esp32-build/SKILL.md` or `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md` on Windows. Keep experiments in a separate folder. Back up an existing installation before replacing it. Choose one installation method to avoid duplicates.
+
+**Breadly ESP32** is the display name. The repository, installation folder and invocation still use `esp32-build`. Existing installations need no rename. Other local agents can read [SKILL.md](SKILL.md) with its sibling files. The skill instructions and detailed engineering references are currently in Chinese.
+
+## Six ways to use it
+
+<details>
+<summary><strong>Open six starter prompts and a reusable project brief</strong></summary>
+
+1. **Start with an idea.** “Help me plan a desk pet that changes expression when I touch its head and sleeps when left alone. I’m new to electronics.”
+2. **Use the parts I have.** “With the board, display and buttons in these photos, build a reaction timer. Change the screen color after a random delay and show how fast I press the button.”
+3. **Shop first.** “Give me only a shopping list for a clock that also displays temperature and humidity. My budget is ¥50. Include search terms for Taobao.”
+4. **Study one part.** “Make a rotatable 3D model of the board in my photos. Skip the wiring and code.”
+5. **Extend an existing build.** “Add a buzzer for points and game over. Keep the other controls unchanged.”
+6. **Troubleshoot.** “Flashing completed, but the screen is black. Compare my wiring photos with the display configuration and help me narrow it down.”
 
 ```text
-$ESP32 build
-在当前项目中增加一个蜂鸣器，
-游戏得分时播放提示音，
-游戏结束时播放失败音效。
-保留原来的其他功能。
+$esp32-build I want to make [device] that [observable result].
+My budget is [amount]. I already have [parts or photos].
+Prefer affordable, solderless parts. Suggest a parts list first.
+Wait for my exact hardware before designing the wiring.
+Model those parts, write and compile the firmware, and generate
+one offline 3D guide with flashing steps and checks I can run.
+Explain each step in plain language.
 ```
 
-AI 会沿用已经确认的硬件资料，核对新增零件，然后修改接线、程序和固件。
+</details>
 
-### ⑥ 排查硬件故障
+## Hardware and software
 
-```text
-$ESP32 build
-我已经按照接线图搭建好了，
-程序也烧录成功了，但是屏幕一直是黑色的。
-这是我的实际接线照片，请帮我排查。
-```
-
-AI 会结合实际接线、程序配置和硬件型号逐步排查。
-
----
-
-## 四、最终生成的成品是什么？
-
-完整 ESP32 项目默认会生成一个**可以独立打开、离线使用的 HTML 网页**。
-
-网页名称统一为 **AI硬件试验台**，包含四个主要功能。
-
-| 功能 | 你可以做什么 |
+| Task | What you need |
 | --- | --- |
-| 📋 硬件清单 | 查看需要哪些零件和数量 |
-| 🔌 互动接线 | 旋转三维模型，查看每根线怎么接 |
-| 💻 代码 | 查看实际运行的程序和代码说明 |
-| 🔥 烧录 | 连接开发板，将编译好的固件写入设备 |
+| Prototype | An ESP32 development board, a solderless breadboard and suitable low-voltage modules. [Reference parts](assets/parts.json) include ESP32-C3 and ESP32-S3 boards. Check each variant. |
+| Create the guide | A coding agent with local file and command access. Python 3.11 is recommended. Model comparisons need images, Pillow, Playwright and a Chromium browser. PDF references may require Poppler’s `pdftoppm`. |
+| Build firmware | PlatformIO or the project’s native toolchain. Initial dependency downloads and hardware research may require a network connection. |
+| View or flash | A WebGL 2 browser for the guide. For web flashing, use a compatible desktop Chrome or Edge with Web Serial and a USB data cable. |
 
-三维接线图支持以下操作。
+<details>
+<summary><strong>Set up the build tools and generate your own guide</strong></summary>
 
-- **鼠标左键拖动空白区域**　旋转视角。
-- **鼠标右键拖动**　平移整个画面。
-- **鼠标滚轮**　放大缩小。
-- **鼠标左键拖动可移动元件**　调整元件位置。
-
-想先看看效果，可以[打开 ESP32-S3 番茄钟互动教学示范](https://nick010639.github.io/esp32-build/)。
-
-注意，默认网页主要用于接线教学、代码阅读和固件烧录，暂不默认提供完整的游戏或电路运行仿真。固件编译成功后，实际硬件运行效果仍需上板验证。
-
----
-
-## 五、它能制作哪些项目？
-
-| 类别 | 项目举例 |
-| --- | --- |
-| 游戏机 | 反应力游戏、躲避障碍、节奏挑战 |
-| 桌面宠物 | 电子表情、触摸互动、情绪变化 |
-| 智能家居 | 感应夜灯、自动浇花、温湿度监测 |
-| 机器人 | 舵机控制、机械手、跟随小车 |
-| AI 硬件 | 语音助手、联网问答、视觉识别 |
-| 创意摆件 | 像素时钟、电子相框、音乐律动灯 |
-| 科普教学 | LED 闪烁、按键控制、传感器实验 |
-
-当前版本面向 ESP32 系列开发板、免焊面包板和常用低压模块。具体能实现哪些功能取决于硬件和软件条件。
-
----
-
-## 六、推荐你以后使用的万能提示词
-
-选好技能后，复制下面的需求，修改方括号里的内容即可。
-
-```text
-$ESP32 build
-
-我想制作一个【填写产品名称】。
-
-希望实现以下功能：
-1. 【功能一】
-2. 【功能二】
-3. 【功能三】
-
-我的要求：
-- 适合零基础新手制作
-- 尽量使用便宜、容易买到的零件
-- 尽量免焊接，使用面包板搭建
-- 先给我推荐硬件方案
-- 等我提供实际购买的硬件图片后再开发
-- 根据实物制作三维模型和互动接线图
-- 编写完整程序并实际编译固件
-- 最终生成一个支持离线使用和网页烧录的HTML文件
-- 全程使用通俗中文讲解
-```
-
-## 【小白版总结】
-
-这个技能最核心的使用方式，就是一句话加几张图片。
-
-**第一步，你说想做什么。**
-
-**第二步，AI 告诉你买什么。**
-
-**第三步，你把买到的零件拍照发给 AI。**
-
-**第四步，AI 帮你制作完整的互动教学网页。**
-
-**第五步，你照着网页搭建、烧录、测试。**
-
-你甚至可以从一句最简单的话开始。
-
-> $ESP32 build 我想做一个好玩又便宜的电子玩具，预算30元，帮我想三个适合新手制作的方案。
-
----
-
-## 安装和使用
-
-从 [Releases](https://github.com/nick010639/esp32-build/releases/latest) 下载 `esp32-build-版本号.zip`，解压到名为 `esp32-build` 的文件夹。把整个文件夹放进助手的技能目录。以 Codex 为例，安装后入口应为 `~/.agents/skills/esp32-build/SKILL.md`，Windows 下为 `%USERPROFILE%\.agents\skills\esp32-build\SKILL.md`。已有旧版时先备份。
-
-也可以把仓库克隆到一个空目录，让能读写本地文件、执行命令的助手读取其中的 [SKILL.md](SKILL.md)。请把新实验保存在单独的项目文件夹。
-
-**还没买零件时**，可以这样开口。
-
-> 用 ESP32 build 帮我做一个 ESP32 桌面番茄钟。屏幕显示倒计时，一个按键暂停或继续。先给我采购清单，标出容易买错的规格。
-
-**已有零件时**，附上能看清型号、针脚标注的照片，或者给出具体型号。
-
-> 用 ESP32 build 和我上传的这套零件做番茄钟。请按实物核对引脚，生成能逐步查看接线、代码和自检步骤的离线实验页。
-
-只有功能想法时，助手会先等你选定具体零件。生成完整 ESP32 固件项目时，需要实际编译并检查网页烧录入口。网页检查到选择串口为止。请核对目标板和写入范围后再决定是否烧录，实物效果仍需上板验证。
-
-## 在本地生成自己的实验页
-
-推荐 Python 3.11。在仓库根目录安装模型比对和浏览器检查所需的依赖并检查环境。已有可用的 Chrome 或 Chromium 时可跳过浏览器下载。
+Run these from the skill directory in a Python environment of your choice. Skip the Chromium download if the diagnostic finds a usable browser.
 
 ```sh
 python -m pip install Pillow playwright
@@ -261,21 +104,32 @@ python -m playwright install chromium
 python -B -X utf8 scripts/doctor.py
 ```
 
-PDF 比对另需 Poppler 的 `pdftoppm`。编译 ESP32 固件需要 PlatformIO 或项目原生工具链。安装依赖、查阅厂商资料和首次构建可能需要联网。
-
-让助手按照 [SKILL.md](SKILL.md) 核对实物、建立项目并完成模型比对。以下命令适用于已有源码和 PlatformIO 配置的完整工程。把 `YOUR_PROJECT` 换成自己的项目目录。
+Once the agent has prepared and reviewed the project files and PlatformIO configuration, replace `YOUR_PROJECT` with the actual directory.
 
 ```sh
 python -B -X utf8 scripts/doctor.py --run build_workbench.py YOUR_PROJECT/experiment.json YOUR_PROJECT/models.js --require-firmware --output YOUR_PROJECT/esp32.html
 ```
 
-## 开发与贡献
+Read the [build reference](references/experiment-data.md) for native builds. To package the public skill, run `python -B -X utf8 tools/public_release.py`. Update the inventory if you add runtime assets, then test from a fresh extraction.
 
-- [实物选定](references/hardware-intake.md) · [元件与模型比对](references/component-research.md) · [供电和信号](references/electrical.md)
-- [项目数据与构建](references/experiment-data.md) · [三维模板](references/physical-template.md) · [实验页验收](references/workbench.md)
-- 运行 `python -B -X utf8 tools/public_release.py`，按公开文件清单打包到 `dist/`。新增运行时资源时请同步更新清单，并用解压后的工具复测自己的项目。
-- 欢迎通过 [Issues](https://github.com/nick010639/esp32-build/issues) 提交最小复现步骤、板型和首条报错。分享前请检查源码、配置和内嵌源码的 HTML，移除私密照片、口令、密钥和设备标识。
+</details>
 
-## 许可
+## FAQ
 
-Made by Z · 原创部分采用 [MIT 许可证](LICENSE)。Three.js、ESP Web Tools 等第三方资源沿用各自许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+**Is this a circuit simulator?** The interactive wiring diagram teaches assembly and links it to code. It does not simulate your circuit or certify that real hardware works. Drag empty space to rotate, right-drag to pan, scroll to zoom and drag supported components to reposition them.
+
+**Can I use the timer firmware on any ESP32?** The demo targets a specific ESP32-S3 N16R8 board. Its power budget record is incomplete. Verify the supply, pins, download port and flash layout for your hardware. The example was compiled and browser-tested up to the port picker. Physical flashing and operation remain unverified.
+
+**What leaves my computer?** The downloaded lesson can run offline. Your assistant and toolchain may use the network. Review generated files before sharing because the HTML embeds code and may include firmware. Keep credentials, personal photos and device identifiers private.
+
+**What else can I make?** Try a reaction game, a touch-controlled desk pet, an environmental display or a sensor lesson. For AI hardware development, plan which tasks run on the ESP32 and which need a computer or service.
+
+## Roadmap
+
+Proposed next steps include English controls for the interactive lesson, more photographed board variants with verified pinouts, and additional examples with documented bench tests. No release dates are promised.
+
+## Made by Z
+
+[Report an issue or suggest a project](https://github.com/nick010639/esp32-build/issues) · [Chinese beginner tutorial](README.zh-CN.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
+
+Include the exact board variant, reproduction steps and first error. Remove sensitive details before posting.

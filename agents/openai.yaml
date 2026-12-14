@@ -1,3 +1,4 @@
 interface:
-  display_name: "ESP32 Build"
-  short_description: "带零基础用户选件，逐步搭建、烧录和自检 ESP32 面包板原型"
+  display_name: "Breadly ESP32"
+  short_description: "Build ESP32 projects with step-by-step 3D breadboard wiring"
+  brand_color: "#12634F"
